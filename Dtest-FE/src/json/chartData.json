@@ -1,0 +1,454 @@
+{
+  "analytics": {
+    "userActivity": {
+      "labels": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "datasets": [
+        {
+          "label": "Active Users",
+          "data": [245, 289, 312, 356, 398, 445, 487, 523, 567, 612, 658, 701],
+          "borderColor": "#3B82F6",
+          "backgroundColor": "rgba(59, 130, 246, 0.1)",
+          "tension": 0.4,
+          "fill": true
+        },
+        {
+          "label": "New Registrations",
+          "data": [45, 62, 78, 95, 112, 134, 156, 178, 195, 218, 245, 267],
+          "borderColor": "#10B981",
+          "backgroundColor": "rgba(16, 185, 129, 0.1)",
+          "tension": 0.4,
+          "fill": true
+        }
+      ]
+    },
+    "testScores": {
+      "labels": [
+        "A1 Beginner",
+        "A2 Elementary",
+        "B1 Intermediate",
+        "B2 Upper-Int",
+        "C1 Advanced",
+        "C2 Proficient"
+      ],
+      "datasets": [
+        {
+          "label": "Average Score (%)",
+          "data": [78, 82, 75, 88, 91, 85],
+          "backgroundColor": [
+            "#EF4444",
+            "#F59E0B",
+            "#10B981",
+            "#3B82F6",
+            "#8B5CF6",
+            "#06B6D4"
+          ],
+          "borderWidth": 2,
+          "borderColor": "#ffffff",
+          "borderRadius": 8
+        }
+      ]
+    },
+    "testTypes": {
+      "labels": [
+        "Reading Comprehension",
+        "Writing Skills",
+        "Listening Tests",
+        "Speaking Assessment",
+        "Grammar Tests",
+        "Vocabulary Quizzes"
+      ],
+      "datasets": [
+        {
+          "data": [778, 134, 98, 87, 145, 112],
+          "backgroundColor": [
+            "#3B82F6",
+            "#10B981",
+            "#F59E0B",
+            "#EF4444",
+            "#8B5CF6",
+            "#06B6D4"
+          ],
+          "borderWidth": 3,
+          "borderColor": "#ffffff",
+          "hoverOffset": 10
+        }
+      ]
+    },
+    "monthlyTests": {
+      "labels": ["Week 1", "Week 2", "Week 3", "Week 4"],
+      "datasets": [
+        {
+          "label": "Tests Submitted",
+          "data": [45, 67, 52, 78],
+          "backgroundColor": "#3B82F6",
+          "borderColor": "#2563EB",
+          "borderWidth": 2,
+          "borderRadius": 6
+        },
+        {
+          "label": "Tests Completed",
+          "data": [42, 63, 48, 74],
+          "backgroundColor": "#10B981",
+          "borderColor": "#059669",
+          "borderWidth": 2,
+          "borderRadius": 6
+        }
+      ]
+    },
+    "userEngagement": {
+      "labels": ["Daily Active", "Weekly Active", "Monthly Active", "Inactive"],
+      "datasets": [
+        {
+          "data": [189, 256, 403, 67],
+          "backgroundColor": ["#10B981", "#3B82F6", "#F59E0B", "#EF4444"],
+          "hoverBackgroundColor": ["#059669", "#2563EB", "#D97706", "#DC2626"],
+          "borderWidth": 3,
+          "borderColor": "#ffffff"
+        }
+      ]
+    },
+    "skillProgress": {
+      "labels": [
+        "Reading",
+        "Writing",
+        "Listening",
+        "Speaking",
+        "Grammar",
+        "Vocabulary"
+      ],
+      "datasets": [
+        {
+          "label": "Average Progress (%)",
+          "data": [85, 78, 92, 74, 88, 81],
+          "backgroundColor": "rgba(59, 130, 246, 0.2)",
+          "borderColor": "#3B82F6",
+          "borderWidth": 3,
+          "pointBackgroundColor": "#3B82F6",
+          "pointBorderColor": "#ffffff",
+          "pointBorderWidth": 2,
+          "pointRadius": 6,
+          "tension": 0.4
+        }
+      ]
+    },
+    "performanceMetrics": {
+      "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+      "datasets": [
+        {
+          "label": "Pass Rate (%)",
+          "data": [78, 82, 85, 79, 88, 91],
+          "borderColor": "#10B981",
+          "backgroundColor": "rgba(16, 185, 129, 0.1)",
+          "tension": 0.4,
+          "fill": true
+        },
+        {
+          "label": "Average Score (%)",
+          "data": [72, 75, 78, 74, 81, 84],
+          "borderColor": "#3B82F6",
+          "backgroundColor": "rgba(59, 130, 246, 0.1)",
+          "tension": 0.4,
+          "fill": true
+        }
+      ]
+    },
+    "submissionTrends": {
+      "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "datasets": [
+        {
+          "label": "Test Submissions",
+          "data": [45, 52, 67, 58, 49, 23, 18],
+          "backgroundColor": "#8B5CF6",
+          "borderColor": "#7C3AED",
+          "borderWidth": 2,
+          "borderRadius": 8
+        }
+      ]
+    },
+    "userGrowth": {
+      "labels": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "datasets": [
+        {
+          "label": "New Users",
+          "data": [45, 62, 78, 95, 112, 134, 156, 178, 195, 218, 245, 267],
+          "borderColor": "#3B82F6",
+          "backgroundColor": "rgba(59, 130, 246, 0.1)",
+          "tension": 0.4
+        }
+      ]
+    },
+    "testPerformance": {
+      "labels": ["A1", "A2", "B1", "B2", "C1", "C2"],
+      "datasets": [
+        {
+          "label": "Average Score",
+          "data": [78, 82, 75, 88, 91, 85],
+          "backgroundColor": [
+            "#10B981",
+            "#3B82F6",
+            "#8B5CF6",
+            "#F59E0B",
+            "#EF4444",
+            "#06B6D4"
+          ],
+          "borderWidth": 2,
+          "borderColor": "#ffffff"
+        }
+      ]
+    },
+    "testDistribution": {
+      "labels": ["Completed", "In Progress", "Not Started", "Overdue"],
+      "datasets": [
+        {
+          "data": [156, 43, 28, 12],
+          "backgroundColor": ["#10B981", "#F59E0B", "#6B7280", "#EF4444"],
+          "borderWidth": 3,
+          "borderColor": "#ffffff"
+        }
+      ]
+    },
+    "monthlyActivity": {
+      "labels": ["Week 1", "Week 2", "Week 3", "Week 4"],
+      "datasets": [
+        {
+          "label": "Tests Taken",
+          "data": [24, 31, 28, 35],
+          "backgroundColor": "#8B5CF6",
+          "borderColor": "#7C3AED",
+          "borderWidth": 2
+        },
+        {
+          "label": "Tests Completed",
+          "data": [22, 29, 26, 32],
+          "backgroundColor": "#10B981",
+          "borderColor": "#059669",
+          "borderWidth": 2
+        }
+      ]
+    }
+  },
+  "testManagement": [
+    {
+      "id": 1,
+      "title": "Advanced Reading Comprehension",
+      "level": "C1",
+      "type": "Reading",
+      "status": "Assessed",
+      "createdAt": "2024-01-15T10:30:00Z",
+      "assignedTo": {
+        "id": "user_001",
+        "name": "Emma Johnson",
+        "email": "emma.johnson@email.com"
+      },
+      "assessment": {
+        "score": 87,
+        "maxScore": 100,
+        "grade": "B+",
+        "remarks": "Excellent comprehension skills with minor vocabulary gaps.",
+        "recommendations": "Focus on advanced idiomatic expressions and technical vocabulary."
+      },
+      "instructions": "Read the provided text carefully and answer the comprehension questions. Pay attention to implied meanings and author's tone.",
+      "content": "The student demonstrated strong analytical skills in interpreting the complex literary passage. The responses showed deep understanding of metaphorical language and contextual nuances."
+    },
+    {
+      "id": 2,
+      "title": "Business Writing Assessment",
+      "level": "B2",
+      "type": "Writing",
+      "status": "In Review",
+      "createdAt": "2024-01-18T14:20:00Z",
+      "assignedTo": {
+        "id": "user_002",
+        "name": "Michael Chen",
+        "email": "michael.chen@email.com"
+      },
+      "instructions": "Write a formal business proposal addressing the given scenario. Include executive summary, problem analysis, and recommended solutions.",
+      "content": "The proposal demonstrates good structure and professional tone. The executive summary clearly outlines the key points, and the analysis section provides relevant data to support the recommendations."
+    },
+    {
+      "id": 3,
+      "title": "Conversational English Practice",
+      "level": "A2",
+      "type": "Speaking",
+      "status": "Assigned",
+      "createdAt": "2024-01-20T09:15:00Z",
+      "assignedTo": {
+        "id": "user_003",
+        "name": "Sarah Williams",
+        "email": "sarah.williams@email.com"
+      },
+      "instructions": "Record yourself having a 5-minute conversation about your daily routine. Use present simple tense and include time expressions."
+    },
+    {
+      "id": 4,
+      "title": "Grammar Fundamentals Quiz",
+      "level": "A1",
+      "type": "Grammar",
+      "status": "Completed",
+      "createdAt": "2024-01-22T11:45:00Z",
+      "assignedTo": {
+        "id": "user_004",
+        "name": "David Rodriguez",
+        "email": "david.rodriguez@email.com"
+      },
+      "instructions": "Complete the grammar exercises focusing on basic sentence structure, verb conjugation, and article usage.",
+      "content": "Student completed all exercises with good accuracy in basic sentence formation. Some confusion with article usage in specific contexts."
+    },
+    {
+      "id": 5,
+      "title": "Academic Listening Comprehension",
+      "level": "C2",
+      "type": "Listening",
+      "status": "Assessed",
+      "createdAt": "2024-01-25T16:30:00Z",
+      "assignedTo": {
+        "id": "user_005",
+        "name": "Lisa Anderson",
+        "email": "lisa.anderson@email.com"
+      },
+      "assessment": {
+        "score": 94,
+        "maxScore": 100,
+        "grade": "A",
+        "remarks": "Outstanding performance with excellent note-taking skills and accurate comprehension of complex academic content.",
+        "recommendations": "Continue with advanced materials. Consider specialized terminology in your field of study."
+      },
+      "instructions": "Listen to the academic lecture and take detailed notes. Answer the comprehension questions and provide a summary of key points.",
+      "content": "Comprehensive notes covering all main points and supporting details. Excellent synthesis of information with clear logical connections between concepts."
+    },
+    {
+      "id": 6,
+      "title": "Vocabulary Building Exercise",
+      "level": "B1",
+      "type": "Vocabulary",
+      "status": "In Progress",
+      "createdAt": "2024-01-28T13:10:00Z",
+      "assignedTo": {
+        "id": "user_006",
+        "name": "James Wilson",
+        "email": "james.wilson@email.com"
+      },
+      "instructions": "Learn 50 new vocabulary words related to technology and innovation. Create sentences using each word in context."
+    },
+    {
+      "id": 7,
+      "title": "Intermediate Reading Skills",
+      "level": "B1",
+      "type": "Reading",
+      "status": "Assessed",
+      "createdAt": "2024-01-30T08:20:00Z",
+      "assignedTo": {
+        "id": "user_007",
+        "name": "Maria Garcia",
+        "email": "maria.garcia@email.com"
+      },
+      "assessment": {
+        "score": 76,
+        "maxScore": 100,
+        "grade": "B-",
+        "remarks": "Good overall comprehension with room for improvement in inference skills.",
+        "recommendations": "Practice more with texts that require reading between the lines and understanding implied meanings."
+      },
+      "instructions": "Read the article about environmental conservation and answer questions about main ideas, supporting details, and author's perspective.",
+      "content": "Student showed good understanding of explicit information but struggled with some inferential questions. Vocabulary comprehension was strong."
+    },
+    {
+      "id": 8,
+      "title": "Creative Writing Portfolio",
+      "level": "C1",
+      "type": "Writing",
+      "status": "In Review",
+      "createdAt": "2024-02-02T15:45:00Z",
+      "assignedTo": {
+        "id": "user_008",
+        "name": "Robert Taylor",
+        "email": "robert.taylor@email.com"
+      },
+      "instructions": "Create a portfolio of three creative pieces: a short story, a poem, and a descriptive essay. Demonstrate variety in style and voice.",
+      "content": "The portfolio showcases excellent creativity and linguistic sophistication. The short story has compelling characters and plot development, while the descriptive essay uses vivid imagery effectively."
+    }
+  ],
+  "summary": {
+    "totalUsers": 493,
+    "activeUsers": 387,
+    "pendingReviews": 43,
+    "testsThisMonth": 156,
+    "averageScore": 84.2,
+    "completionRate": 89.5,
+    "activeDaysTracked": 28,
+    "testCategories": 6,
+    "topPerformingLevel": "C1",
+    "mostActiveDay": "Wednesday",
+    "peakHours": "14:00-16:00"
+  },
+  "recentActivity": [
+    {
+      "id": 1,
+      "type": "test_submission",
+      "user": "Emma Johnson",
+      "level": "B2",
+      "score": 87,
+      "timestamp": "2 hours ago",
+      "status": "completed"
+    },
+    {
+      "id": 2,
+      "type": "user_login",
+      "user": "Michael Chen",
+      "level": "A2",
+      "timestamp": "3 hours ago",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "type": "assessment_completed",
+      "user": "Sarah Williams",
+      "level": "C1",
+      "score": 92,
+      "timestamp": "5 hours ago",
+      "status": "excellent"
+    },
+    {
+      "id": 4,
+      "type": "test_assigned",
+      "user": "David Rodriguez",
+      "level": "B1",
+      "timestamp": "1 day ago",
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "type": "user_registration",
+      "user": "Lisa Anderson",
+      "level": "A1",
+      "timestamp": "2 days ago",
+      "status": "new"
+    }
+  ]
+}
