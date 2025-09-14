@@ -36,12 +36,12 @@ const loginUser = async (req, res) => {
         const { passwordHash } = user;
         const isValidPassword = await verifyPassword(password, passwordHash);
 
-        // if (!isValidPassword) {
-        //     throw new ApiError(httpStatus.UNAUTHORIZED,
-        //         'Invalid password provided',
-        //         "INVALID_PASSWORD"
-        //     );
-        // }
+        if (!isValidPassword) {
+            throw new ApiError(httpStatus.UNAUTHORIZED,
+                'Invalid password provided',
+                "INVALID_PASSWORD"
+            );
+        }
 
         // Update login count for users with userType 'user'
         if (user.userType === 'user') {
