@@ -1,0 +1,89 @@
+# # Original docker-compose configuration (commented out)
+# version: "3.9"
+
+# services:
+#   mongo:
+#     image: mongo:7
+#     restart: unless-stopped
+#     ports:
+#       - "27018:27017" # Expose MongoDB on port 27018 externally
+#     volumes:
+#       - mongo_data:/data/db
+#     networks: [dtest]
+#     environment:
+#       - MONGO_INITDB_DATABASE=dtest
+#     # No authentication required for development
+
+#   api:
+#     build:
+#       context: ./Dtest-BE
+#       dockerfile: Dockerfile
+#     depends_on:
+#       - mongo
+#     env_file:
+#       - ./Dtest-BE/.env
+#     expose:
+#       - "5000"
+#     restart: unless-stopped
+#     networks: [dtest]
+
+#   web:
+#     build:
+#       context: ./Dtest-FE
+#       dockerfile: Dockerfile
+#     depends_on:
+#       - api
+#     ports:
+#       - "127.0.0.1:3000:3000" # host Nginx will proxy to this
+#     restart: unless-stopped
+#     networks: [dtest]
+
+# networks:
+#   dtest:
+#     driver: bridge
+
+# volumes:
+#   mongo_data:
+
+# New Docker Hub configuration
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo_data:/data/db
+    # SAFER: restrict to loopback (or remove ports entirely)
+    ports:
+      - "127.0.0.1:27018:27017"
+    networks: [dtest-network]
+    restart: unless-stopped
+
+  api:
+    image: syedlukhman64/dtest-api:latest
+    # container_name: dtest-api   # (optional) omit to avoid name conflicts across projects
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: "5000"
+      MONGODB_URI: "mongodb://mongo:27017/dtest"
+      EMAIL_USER: "syedlukman860@gmail.com"
+      EMAIL_PASS: "yyvrysapplfejyxu" # ← remove spaces from the app password
+      PASSWORD_PEPPER: "belzirdtest"
+    depends_on: [mongo]
+    networks: [dtest-network]
+    restart: unless-stopped
+
+  web:
+    image: syedlukhman64/dtest-web:latest
+    # container_name: dtest-web
+    ports:
+      - "3000:3000" # or "127.0.0.1:3000:3000" if serving via host Nginx
+    depends_on: [api]
+    networks: [dtest-network]
+    restart: unless-stopped
+
+networks:
+  dtest-network:
+    driver: bridge
+
+volumes:
+  mongo_data:
