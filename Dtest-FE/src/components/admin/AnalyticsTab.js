@@ -22,10 +22,30 @@ const AnalyticsTab = ({ users = [], analytics = [], tests = [] }) => {
 
     // Recalculate user-specific analytics when user selection or analytics data changes
     useEffect(() => {
-        if (selectedUserId && analytics && analytics.length > 0) {
-            calculateUserAnalytics();
+        if (selectedUserId) {
+            if (analytics && analytics.length > 0) {
+                calculateUserAnalytics();
+            } else {
+                // Handle empty analytics case
+                const selectedUser = users.find(u => u._id === selectedUserId);
+                if (selectedUser) {
+                    setUserAnalytics({
+                        user: selectedUser,
+                        totalAssigned: 0,
+                        levelBreakdown: ['A1', 'A2', 'B1', 'B2'].map(level => ({
+                            level,
+                            total: 0,
+                            assessed: 0,
+                            inProgress: 0,
+                            inReview: 0,
+                            progressPercentage: 0,
+                            averageScore: 0
+                        }))
+                    });
+                }
+            }
         }
-    }, [selectedUserId, analytics]);
+    }, [selectedUserId, analytics, users]);
 
     // Function to calculate comprehensive analytics for the selected user
     const calculateUserAnalytics = () => {

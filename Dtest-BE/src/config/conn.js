@@ -1,15 +1,24 @@
 // Support both local development and containerized environments
-const MONGO_HOST = process.env.MONGO_HOST || 'localhost';
-const MONGO_PORT = process.env.MONGO_PORT || '27017';
-const MONGO_DB = process.env.MONGO_DB || 'dtest';
+// Prioritize MONGODB_URI for Docker environments, fallback to individual variables
+let url = process.env.MONGODB_URI
+// if (process.env.MONGODB_URI) {
+//     url = process.env.MONGODB_URI;
+// } else {
+//     const MONGO_HOST = process.env.MONGO_HOST || 'localhost';
+//     const MONGO_PORT = process.env.MONGO_PORT || '27017';
+//     const MONGO_DB = process.env.MONGO_DB || 'dtest';
+//     const MONGO_USERNAME = process.env.MONGO_USERNAME;
+//     const MONGO_PASSWORD = process.env.MONGO_PASSWORD;
 
-// For containerized environment, use 'mongo' as host (Docker service name)
-// For local development, use 'localhost'
-// const url = `mongodb://${MONGO_HOST}:${MONGO_PORT}/?readPreference=primary&appname=MongoDB%20Compass&directConnection=true&ssl=false`;
-// const url = 'mongodb://localhost:27017/dtest'
-const url = 'mongodb://localhost:27017/?readPreference=primary&appname=MongoDB%20Compass&directConnection=true&ssl=false'
+//     if (MONGO_USERNAME && MONGO_PASSWORD) {
+//         url = `mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@${MONGO_HOST}:${MONGO_PORT}/${MONGO_DB}?authSource=admin&readPreference=primary&appname=MongoDB%20Compass&directConnection=true&ssl=false`;
+//     } else {
+//         url = `mongodb://${MONGO_HOST}:${MONGO_PORT}/?readPreference=primary&appname=MongoDB%20Compass&directConnection=true&ssl=false`;
+//     }
+// }
+console.log('MongoDB URL:', url.replace(/:([^:@]+)@/, ':***@')); // Hide password in logs
 
-const { MongoClient } = require('mongodb');
+const { MongoClient, ServerApiVersion } = require('mongodb');
 
 let dbInstance = null;
 
@@ -18,9 +27,14 @@ async function createDbInstance() {
         return dbInstance;
     }
     console.log("Connecting to db....")
-    const db = await MongoClient.connect(url);
+    const db = await MongoClient.connect(url, {
+        serverApi: {
+            version: ServerApiVersion.v1,
+            strict: true,
+            deprecationErrors: true,
+        }
+    });
     console.log("Connected to db Successfully!!")
-
     dbInstance = db.db('dtest');
 
     return dbInstance;

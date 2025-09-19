@@ -26,11 +26,10 @@ const createPromt = async (req, res) => {
                 "UNAUTHORIZED_ACTION"
             );
         }
-
         const promtObj = {
             ...req.body,
-            cretedBy: {
-                _id: req.admin.userId,
+            createdBy: {
+                _id: new ObjectId(req.admin.userId),
                 name: req.admin.userName
             },
             createdAt: moment().format('DD.MM.YYYY HH:mm')
@@ -160,80 +159,6 @@ const createTest = async (req, res) => {
     }
 };
 
-// const createTest = async (req, res) => {
-//     try {
-//         // const { tests, assignedTo, } = req.body;
-//         // const {level, assignedTo}
-
-//         if (!level) {
-//             throw new ApiError(httpStatus.BAD_REQUEST,
-//                 'Level parameter is required',
-//                 "MISSING_LEVEL_PARAMETER"
-//             );
-//         }
-
-//         const dbo = await dbinstance();
-//         // const promtsColl = await dbo.collection("promts");
-
-//         // const prompts = await promtsColl.find({ level: level }).toArray();
-
-//         // if (prompts.length < 2) {
-//         //     throw new ApiError(httpStatus.NOT_FOUND,
-//         //         `Not enough prompts available for level ${level}. Need at least 2 prompts.`,
-//         //         "INSUFFICIENT_PROMPTS"
-//         //     );
-//         // }
-
-//         // // Shuffles the prompts array and get first 2
-//         // const shuffledPrompts = _.shuffle(prompts);
-//         // const selectedPrompts = shuffledPrompts.slice(0, 2);
-
-
-//         // // Extract only the IDs
-//         // const promptIds = selectedPrompts.map(prompt => new ObjectId(prompt._id));
-//         const testObj = {
-//             level: level,
-//             testType: "written",
-//             status: "In Progress",
-//             submittedAt: null,
-//             assessedBy: null,
-//             assessedAt: null,
-//             createdBy: {
-//                 _id: new ObjectId(req.admin.userId),
-//                 name: req.admin.userName
-//             },
-//             createdAt: moment().format('DD.MM.YYYY HH:mm'),
-//             assessment: {
-//                 score: 0,
-//                 maxScore: 100,
-//                 grade: "",
-//                 remarks: "",
-//                 recommendations: ""
-//             }
-//         }
-//         if (assignedTo) {
-//             _.assign(testObj, {
-//                 assignedTo: {
-//                     _id: new ObjectId(assignedTo.id),
-//                     name: assignedTo.name
-//                 },
-//             })
-//         }
-
-//         const testColl = dbo.collection('tests');
-//         const { insertedId, acknowledged } = await testColl.insertOne(testObj);
-//         if (!acknowledged) throw new ApiError("Cannot add test")
-//         res.json({
-//             level: level,
-//             promptIds: promptIds,
-//             testId: new ObjectId(insertedId),
-//         });
-
-//     } catch (error) {
-//         throw error;
-
-//     }
-// };
 
 const updateTest = async (req, res) => {
     try {

@@ -1,13 +1,27 @@
+# FROM node:20-alpine
+
+# WORKDIR /app
+
+# COPY package*.json ./
+# RUN npm ci --omit=dev
+
+# COPY src ./src
+
+# ENV PORT=5000
+# EXPOSE 5000
+
+# CMD ["npm", "start"]
+
 FROM node:20-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
-RUN npm ci --omit=dev
+COPY package.json .
 
-COPY src ./src
+RUN npm install
 
-ENV PORT=5000
+COPY . .
+
 EXPOSE 5000
 
 CMD ["npm", "start"]

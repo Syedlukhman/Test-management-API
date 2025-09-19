@@ -9,8 +9,13 @@ const routes = require('./router');
 const { errorConverter, errorHandler } = require('./middleware/index');
 const { seedDatabase } = require('./scripts/seed');
 
-// Enable CORS
-app.use(cors());
+// Enable CORS with specific origin configuration
+app.use(cors({
+    origin: 'http://localhost:3000',
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
 // Async function to start the server with database seeding
 seedDatabase();
 

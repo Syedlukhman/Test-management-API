@@ -559,6 +559,26 @@ const UserDashboard = ({ user }) => {
         useEffect(() => {
             if (userProgress && userProgress.length > 0) {
                 calculateUserAnalytics();
+            } else if (userProgress !== null) {
+                // If userProgress is an empty array or has no data, set empty analytics
+                setUserAnalytics({
+                    user,
+                    totalAssigned: 0,
+                    levelBreakdown: ['A1', 'A2', 'B1', 'B2'].map(level => ({
+                        level,
+                        total: 0,
+                        assessed: 0,
+                        inProgress: 0,
+                        inReview: 0,
+                        progressPercentage: 0,
+                        averageScore: 0
+                    })),
+                    overallStats: {
+                        totalInReview: 0,
+                        totalInProgress: 0,
+                        overallAverage: 0
+                    }
+                });
             }
         }, [userProgress]);
 
@@ -681,8 +701,30 @@ const UserDashboard = ({ user }) => {
                 {!userAnalytics ? (
                     <div className="flex items-center justify-center py-16">
                         <div className="text-center">
-                            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-                            <p className="text-gray-600">Loading your analytics...</p>
+                            {userProgress === null ? (
+                                <>
+                                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+                                    <p className="text-gray-600">Loading your analytics...</p>
+                                </>
+                            ) : (
+                                <>
+                                    <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i className="fas fa-chart-bar text-gray-400 text-2xl"></i>
+                                    </div>
+                                    <h3 className="text-lg font-medium text-gray-900 mb-2">No Analytics Data</h3>
+                                    <p className="text-gray-600">You haven't taken any tests yet. Start with a new test to see your progress analytics.</p>
+                                </>
+                            )}
+                        </div>
+                    </div>
+                ) : userAnalytics.totalAssigned === 0 ? (
+                    <div className="flex items-center justify-center py-16">
+                        <div className="text-center">
+                            <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i className="fas fa-chart-bar text-gray-400 text-2xl"></i>
+                            </div>
+                            <h3 className="text-lg font-medium text-gray-900 mb-2">No Tests Assigned</h3>
+                            <p className="text-gray-600">You don't have any tests assigned yet. Contact your administrator or check back later.</p>
                         </div>
                     </div>
                 ) : (
