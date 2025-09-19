@@ -219,7 +219,7 @@ const Login = ({ onLogin }) => {
                             <span className="font-semibold text-sm">Demo Credentials</span>
                         </div>
                         <div className="text-xs text-blue-700 space-y-1">
-                            <p><strong>Admin:</strong> admin@testsuitepro.com / admin123</p>
+                            <p><strong>Admin:</strong> admin@dtest.com / admin123</p>
                         </div>
                     </div>
                 </div>
