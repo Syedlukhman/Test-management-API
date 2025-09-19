@@ -1,22 +1,33 @@
-# Use the official image as a parent image
-# Description: Dockerfile for the client side of the MERN stack application
+# Multi-stage build for production
+# Stage 1: Build the React app
+FROM node:18-alpine AS build
 
-# Use the official image as a parent image
-FROM node:18-alpine
 # Set the working directory
 WORKDIR /app
 
-# Copy the file from your host to your current location
-COPY package.json .
+# Copy package.json and package-lock.json (if available)
+COPY package*.json ./
 
-# Run the command inside your image filesystem
-RUN npm install
+# Install dependencies with memory optimization
+RUN npm ci --only=production --no-audit --no-fund
 
-# Inform Docker that the container is listening on the specified port at runtime
-EXPOSE 3000
-
-# Copy the rest of your app's source code from your host to your image filesystem
+# Copy the rest of the application code
 COPY . .
 
-# Run the specified command within the container
-CMD ["npm", "start"]
+# Build the React app for production with memory limits
+RUN NODE_OPTIONS="--max-old-space-size=400" npm run build
+
+# Stage 2: Serve the app with nginx
+FROM nginx:alpine
+
+# Copy the build output to nginx html directory
+COPY --from=build /app/build /usr/share/nginx/html
+
+# Copy custom nginx configuration
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# Expose port 80
+EXPOSE 80
+
+# Start nginx
+CMD ["nginx", "-g", "daemon off;"]

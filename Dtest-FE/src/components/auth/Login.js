@@ -107,7 +107,7 @@ const Login = ({ onLogin }) => {
                     <div className="mx-auto w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mb-4 shadow-lg">
                         <i className="fas fa-graduation-cap text-white text-2xl"></i>
                     </div>
-                    <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">DTest</h1>
+                    <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">TestSuite Pro</h1>
                     <p className="text-gray-600 mt-2 font-medium">Test Preparation Platform</p>
                     <p className="text-gray-500 text-sm mt-1">Sign in to access your dashboard</p>
                 </div>
@@ -219,14 +219,14 @@ const Login = ({ onLogin }) => {
                             <span className="font-semibold text-sm">Demo Credentials</span>
                         </div>
                         <div className="text-xs text-blue-700 space-y-1">
-                            <p><strong>Admin:</strong> admin@dtest.com / admin123</p>
+                            <p><strong>Admin:</strong> admin@testsuitepro.com / admin123</p>
                         </div>
                     </div>
                 </div>
 
                 {/* Footer */}
                 <div className="mt-6 text-center text-xs text-gray-500">
-                    <p>© 2024 DTest Platform. All rights reserved.</p>
+                    <p>© 2024 TestSuite Pro Platform. All rights reserved.</p>
                 </div>
             </div>
 

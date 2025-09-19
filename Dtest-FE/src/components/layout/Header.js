@@ -19,7 +19,7 @@ const Header = ({ user, onLogout }) => {
                         <div>
                             {/* Application title */}
                             <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                                DTest Platform
+                                TestSuite Pro
                             </h1>
                             {/* User role badge */}
                             <div className="flex items-center space-x-2 mt-1">

@@ -316,6 +316,7 @@ const UserDashboard = ({ user }) => {
                 setSelectedTest(null);
                 loadAssignedTests(); // Refresh the lists
                 loadTestResults(); // Refresh main test results
+                loadUserProgress(); // Refresh progress analytics
             } catch (error) {
                 showError(error.message || "Error submitting test. Please try again.", "Submit Test Error");
                 console.error(error);

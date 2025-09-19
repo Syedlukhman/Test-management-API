@@ -119,7 +119,7 @@ const OverviewTab = ({ tests = [], users = [], analytics = [] }) => {
                     Dashboard Overview
                 </h3>
                 <p className="text-blue-100">
-                    Welcome back! Here's what's happening with your DTest platform today.
+                    Welcome back! Here's what's happening with your TestSuite Pro platform today.
                 </p>
             </div>
 

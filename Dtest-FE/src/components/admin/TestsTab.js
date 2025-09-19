@@ -1469,14 +1469,33 @@ const TestsTab = ({ user = {} }) => {
                     <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
                         <div className="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
                             <div className="mt-3">
-                                <h3 className={`text-lg font-medium mb-4 ${resultType === 'success' ? 'text-green-900' : 'text-red-900'}`}>
+                                <div className="flex items-center mb-4">
+                                    {resultType === 'success' ? (
+                                        <div className="flex-shrink-0 w-10 h-10 mx-auto bg-green-100 rounded-full flex items-center justify-center">
+                                            <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                                            </svg>
+                                        </div>
+                                    ) : (
+                                        <div className="flex-shrink-0 w-10 h-10 mx-auto bg-red-100 rounded-full flex items-center justify-center">
+                                            <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
+                                            </svg>
+                                        </div>
+                                    )}
+                                </div>
+                                <h3 className={`text-lg font-medium mb-4 text-center ${resultType === 'success' ? 'text-green-900' : 'text-red-900'}`}>
                                     {resultType === 'success' ? 'Success' : 'Error'}
                                 </h3>
-                                <p className="text-sm text-gray-600 mb-4">{resultMessage}</p>
-                                <div className="flex justify-end">
+                                <p className="text-sm text-gray-600 mb-4 text-center">{resultMessage}</p>
+                                <div className="flex justify-center">
                                     <button
                                         onClick={() => setShowResultModal(false)}
-                                        className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                                        className={`px-6 py-2 text-white rounded-md transition-colors ${
+                                            resultType === 'success' 
+                                                ? 'bg-green-600 hover:bg-green-700' 
+                                                : 'bg-red-600 hover:bg-red-700'
+                                        }`}
                                     >
                                         OK
                                     </button>
