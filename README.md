@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+HEAD
 
 # DTest Platform
 
