@@ -1,5 +1,3 @@
-HEAD
-
 # DTest Platform
 
 A comprehensive digital testing platform built with React and Node.js, designed for managing and conducting online assessments with role-based access control.
@@ -319,8 +317,4 @@ If you encounter any issues or have questions:
 
 ---
 
-# **Built with ❤️ by the DTest Team**
-
-# dtest06
-
-> > > > > > > 1e5a3fd7adb3916f561d87fae0978f4b607b8c4d
+**Built with ❤️ by the DTest Team**
